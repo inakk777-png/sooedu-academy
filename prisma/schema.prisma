@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  title     String
+  content   String
+  isImportant Boolean @default(false)
+  isPopup     Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  viewCount   Int      @default(0)
+  attachments Attachment[]
+}
+
+model Attachment {
+  id        Int      @id @default(autoincrement())
+  url       String
+  name      String
+  type      String
+  noticeId  Int
+  notice    Notice   @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Popup {
+  id        String   @id @default("main")
+  title     String
+  content   String
+  isActive  Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+}
+
+model ExternalContent {
+  id           Int      @id @default(autoincrement())
+  type         String   // 'YOUTUBE' or 'BLOG'
+  title        String
+  url          String
+  thumbnailUrl String?
+  publishedAt  DateTime // To sort by date
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}

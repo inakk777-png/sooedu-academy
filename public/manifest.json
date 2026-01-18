@@ -1,0 +1,17 @@
+{
+    "name": "수에듀학원",
+    "short_name": "SooEdu",
+    "description": "제주 입시의 기준, 수에듀학원",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "icons": [
+        {
+            "src": "/pwa-icon.png",
+            "sizes": "192x192 512x512",
+            "type": "image/png"
+        }
+    ],
+    "orientation": "portrait"
+}
