@@ -9,6 +9,17 @@ const fetcher = (url: string) => fetch(url).then((res) => res.json());
 export default function NoticesPage() {
     const { data: notices, error } = useSWR("/api/notices", fetcher);
 
+    if (error || (notices && notices.error)) {
+        return (
+            <div className="max-w-7xl mx-auto px-4 py-12">
+                <h1 className="text-3xl font-bold mb-8 text-slate-900">공지사항</h1>
+                <div className="p-12 text-center text-red-500 bg-red-50 rounded-xl border border-red-100">
+                    공지사항을 불러오는 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.
+                </div>
+            </div>
+        );
+    }
+
     if (!notices) {
         return (
             <div className="max-w-7xl mx-auto px-4 py-12">
